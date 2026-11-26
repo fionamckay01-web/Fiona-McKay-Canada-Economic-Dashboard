@@ -91,7 +91,7 @@ def fetch_all():
  x,v,u=raw_series(g,'dollars','millions'); y,p=yoy(x); add(pack('gdp',y,x,p,v,u))
  c=table(s,'18100004',{'GEO':'canada','Products and product groups':'all-items'}); x,v,u=raw_series(c,r'index|[0-9]{4}\s*=\s*100'); y,p=yoy(x); add(pack('cpi',y,x,p,v,u))
  l=table(s,'14100287',{'GEO':'canada','Labour force characteristics':'unemployment rate','Age group':'15 years and over','Gender':r'(total - gender|both sexes|total, gender|total gender)','Data type':'seasonally adjusted'}); l=select(l,{'Statistics':'estimate'}) if 'Statistics' in l else l; x,v,u=raw_series(l,'percent'); add(pack('unemployment',x,x,identifier=v,raw_units=u))
- for key,code in [('policy','V39079'),('yield','V39055'),('fx','FXUSDCAD')]: add(boc(s,key,code))
+ for key,code in [('policy','V39079'),('yield','BD.CDN.10YR.DQ.YLD'),('fx','FXUSDCAD')]:
  # Table labels are discovered from the official CSV, then strictly checked.
  t=table(s,'12100011',{'GEO':'canada'})
  dims=[c for c in t.columns if c not in ['REF_DATE','GEO','DGUID','UOM','UOM_ID','SCALAR_FACTOR','SCALAR_ID','VECTOR','COORDINATE','VALUE','STATUS','SYMBOL','TERMINATED','DECIMALS']]
