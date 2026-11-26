@@ -1,1 +1,2 @@
 {"timestamp": "2026-11-26T21:18:27.541686+00:00", "status": "failure", "error": "404 Client Error: Not Found for url: https://www.bankofcanada.ca/valet/observations/V39055/json?start_date=2015-01-01"}
+{"timestamp": "2026-11-26T21:32:24.719848+00:00", "status": "success", "counts": {"cpi": 142, "fx": 2470, "gdp": 140, "policy": 3091, "trade": 141, "unemployment": 142, "yield": 2969}}
