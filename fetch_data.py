@@ -17,7 +17,7 @@ META={
 'cpi':('CPI inflation','% YoY','Monthly',STAT+'1810000401','18-10-0004-01','All-items CPI, unadjusted; 100 × (index / index 12 months earlier − 1).'),
 'unemployment':('Unemployment rate','%','Monthly',STAT+'1410028701','14-10-0287-01','Canada, age 15+, all genders, seasonally adjusted; no transformation.'),
 'policy':('Overnight policy rate','%','Daily / business days',BOC+'rates/interest-rates/canadian-interest-rates/','V39079','Target overnight rate; no transformation.'),
-'yield':('10-year bond yield','%','Daily / business days',BOC+'rates/interest-rates/lookup-bond-yields/','V39055','Government of Canada benchmark yield; no transformation.'),
+'yield':('10-year bond yield','%','Daily / business days',BOC+'rates/interest-rates/lookup-bond-yields/','BD.CDN.10YR.DQ.YLD','Government of Canada benchmark yield; no transformation.'),
 'fx':('USD/CAD exchange rate','CAD per USD','Daily / business days',BOC+'rates/exchange/daily-exchange-rates/','FXUSDCAD','One USD in CAD; rising rate = CAD depreciation. Current methodology starts in 2017; no splice.'),
  'trade':('Merchandise trade balance','CAD billions','Monthly',STAT+'1210001101','12-10-0011-01','All countries, seasonally adjusted, balance of payments basis; exports minus imports in CAD billions.')}
 
@@ -91,7 +91,7 @@ def fetch_all():
  x,v,u=raw_series(g,'dollars','millions'); y,p=yoy(x); add(pack('gdp',y,x,p,v,u))
  c=table(s,'18100004',{'GEO':'canada','Products and product groups':'all-items'}); x,v,u=raw_series(c,r'index|[0-9]{4}\s*=\s*100'); y,p=yoy(x); add(pack('cpi',y,x,p,v,u))
  l=table(s,'14100287',{'GEO':'canada','Labour force characteristics':'unemployment rate','Age group':'15 years and over','Gender':r'(total - gender|both sexes|total, gender|total gender)','Data type':'seasonally adjusted'}); l=select(l,{'Statistics':'estimate'}) if 'Statistics' in l else l; x,v,u=raw_series(l,'percent'); add(pack('unemployment',x,x,identifier=v,raw_units=u))
- for key,code in [('policy','V39079'),('yield','BD.CDN.10YR.DQ.YLD'),('fx','FXUSDCAD')]:
+ for key,code in [('policy','V39079'),('yield','BD.CDN.10YR.DQ.YLD'),('fx','FXUSDCAD')]: add(boc(s,key,code))
  # Table labels are discovered from the official CSV, then strictly checked.
  t=table(s,'12100011',{'GEO':'canada'})
  dims=[c for c in t.columns if c not in ['REF_DATE','GEO','DGUID','UOM','UOM_ID','SCALAR_FACTOR','SCALAR_ID','VECTOR','COORDINATE','VALUE','STATUS','SYMBOL','TERMINATED','DECIMALS']]
